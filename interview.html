@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design Leadership Q&amp;A — Jayakrishna Kaimal | UX Design Manager</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="shortcut icon" href="favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<meta name="description" content="How I frame problems, make design trade-offs, lead across functions and measure impact, answered from my IBM Network Intelligence case studies." />
+<meta name="theme-color" content="#02030a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#02030a;--text:#f1f3ff;--muted:#8e94b3;
+    --a1:#8b5cf6;--a2:#00e5ff;--a3:#ff2e93;--ibm-blue:#0f62fe;
+    --display:'Sora',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-weight:400;font-size:17px}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(157,107,255,.55);color:#fff}
+  :focus-visible{outline:2px solid var(--a2);outline-offset:3px}
+  ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#000}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(#8a5cf0,#14d6e6);border-radius:10px;border:2px solid #000}
+
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:3000;transform-origin:0 50%;transform:scaleX(var(--p,0));
+    background:linear-gradient(90deg,var(--ibm-blue),var(--a2),var(--a1),var(--a3));box-shadow:0 0 14px var(--a2)}
+
+  .bg{position:fixed;inset:0;z-index:-2;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(130px);opacity:.3;mix-blend-mode:screen}
+  .orb.o1{width:600px;height:600px;background:var(--ibm-blue);top:-180px;left:-140px}
+  .orb.o2{width:520px;height:520px;background:var(--a3);top:40%;right:-200px;opacity:.16}
+  .orb.o3{width:560px;height:560px;background:var(--a1);bottom:-220px;left:20%;opacity:.2}
+  .grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+
+  .wrap{max-width:860px;margin:0 auto;padding:0 28px}
+
+  nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:6px 8px 6px 20px;border-radius:999px;width:min(1160px,calc(100% - 28px));white-space:nowrap;
+    background:rgba(8,8,16,.94);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+    border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 44px -8px rgba(0,0,0,.95),0 0 35px -10px rgba(15,98,254,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+  .logo{display:inline-flex;align-items:baseline;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.02em;color:#fff}
+  .logo i{font-style:normal;color:var(--a2)}
+  .logo small{font-size:11px;font-weight:500;color:var(--muted);margin-left:6px;font-family:var(--mono)}
+  .nav-links{display:flex;gap:4px}
+  .nav-links a{position:relative;padding:7px 14px;border-radius:999px;font-size:13px;color:var(--muted);transition:.2s;font-weight:500}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .nav-links a.active{color:var(--a2);font-weight:600}
+
+  /* Hero */
+  .hero{padding:150px 0 40px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--a2);
+    background:rgba(0,229,255,.08);padding:5px 16px;border-radius:999px;border:1px solid rgba(0,229,255,.25);margin-bottom:26px}
+  h1{font-family:var(--display);font-size:clamp(36px,6.2vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+  .grad{background:linear-gradient(110deg,#4589ff,var(--a2) 35%,#a56eff 65%,var(--a3));background-size:240% 100%;animation:gshift 9s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+  @keyframes gshift{0%{background-position:0 0}100%{background-position:240% 0}}
+  .lead{font-size:18px;color:rgba(255,255,255,.74);max-width:720px;margin-top:24px}
+  .basis{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .basis a{display:block;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);transition:.25s var(--ease)}
+  .basis a:hover{border-color:var(--a2);transform:translateY(-3px)}
+  .basis b{display:block;font-family:var(--display);font-size:15px;font-weight:700;margin-bottom:2px}
+  .basis span{font-size:13px;color:var(--muted)}
+  .basis em{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a2);margin-bottom:6px}
+
+  /* Section index */
+  .toc{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 0}
+  .toc a{font-family:var(--mono);font-size:12px;font-weight:600;padding:9px 18px;border-radius:999px;color:var(--muted);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);transition:.25s var(--ease)}
+  .toc a:hover{color:#fff;border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+
+  /* Sections */
+  section.qs{padding:72px 0 8px}
+  .sec-head{margin-bottom:30px}
+  .sec-head .n{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--a2)}
+  .sec-head h2{font-family:var(--display);font-size:clamp(26px,3.6vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-top:8px}
+  .sec-head h2::before{content:"";display:block;width:44px;height:2px;border-radius:2px;margin-bottom:16px;background:linear-gradient(90deg,#9d6bff,#19f0ff);box-shadow:0 0 12px #19f0ff}
+
+  .qa{position:relative;padding:28px 32px 26px;margin-bottom:20px;border-radius:24px;overflow:hidden;
+    background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.012) 55%,rgba(255,255,255,.03)),rgba(6,6,16,.72);
+    border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 60px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.14)}
+  .qa::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:var(--c,#19f0ff);box-shadow:0 0 14px var(--c,#19f0ff)}
+  .qa h3{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;line-height:1.5;margin-bottom:12px;color:var(--c,#19f0ff)}
+  .qa .short{font-size:19px;color:#fff;font-weight:700;margin-bottom:16px;line-height:1.5;font-family:var(--display);letter-spacing:-.01em}
+  .qa p{color:rgba(255,255,255,.82);font-size:17px;margin-bottom:12px}
+  .qa ul{list-style:none;display:grid;gap:12px;margin:4px 0 16px}
+  .qa li{position:relative;padding-left:20px;color:rgba(255,255,255,.82);font-size:17px;line-height:1.6}
+  .qa li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--c,#19f0ff);box-shadow:0 0 10px var(--c,#19f0ff)}
+  .qa li b,.qa p b{color:#fff;font-weight:700}
+  .src{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .src a,.src span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:4px 12px;border-radius:999px;color:var(--muted);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+  .src a:hover{color:var(--a2);border-color:var(--a2)}
+
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 16px}
+  .cols.two{grid-template-columns:repeat(2,1fr)}
+  .cell{padding:14px 16px;border-radius:16px;background:rgba(5,7,20,.55);border:1px solid rgba(255,255,255,.08)}
+  .cell .k{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--a2));margin-bottom:4px}
+  .cell .v{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.03em;color:#fff;line-height:1.15}
+  .cell .d{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+  .note{margin-top:46px;padding:20px 24px;border-radius:18px;border:1px dashed rgba(255,255,255,.2);color:var(--muted);font-size:14px}
+  .note b{color:#fff}
+
+  footer{padding:50px 0 40px;border-top:1px solid rgba(255,255,255,.08);text-align:center;color:var(--muted);font-size:13px;margin-top:60px}
+  footer .links{display:flex;gap:22px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+  footer a:hover{color:var(--a2)}
+
+  @media(max-width:1000px){
+    .hero{padding-top:130px}
+    .nav-links a:not(.active):not(:first-child){display:none}
+    .nav-links a.active{display:none}
+    .basis{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .qa{padding:22px 20px}
+    .cols,.cols.two{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script src="theme.js"></script>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<nav>
+  <a href="portfolio.html#top" class="logo" aria-label="Home">JK<i>.</i><small>q&amp;a</small></a>
+  <div class="nav-links">
+    <a href="portfolio.html">← Portfolio</a>
+    <a href="casestudy.html">Case Study</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="#top" class="active">Design Q&amp;A</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div class="eyebrow">Design Leadership · Q&amp;A</div>
+    <h1>How I frame, decide, lead <span class="grad">and measure.</span></h1>
+    <p class="lead">Short answers to common design leadership questions. Some come straight from my IBM Network Intelligence case studies and link to them. Others show how I would approach a problem, and are marked "My approach".</p>
+
+    <div class="toc" role="navigation" aria-label="Sections">
+      <a href="#framing">1 · Framing the problem</a>
+      <a href="#decisions">2 · Design decisions</a>
+      <a href="#leadership">3 · Leadership</a>
+      <a href="#impact">4 · Impact</a>
+      <a href="#whiteboard">5 · Whiteboard challenges</a>
+      <a href="#execution">6 · Execution &amp; ROI</a>
+      <a href="#regulated">7 · Regulated work</a>
+      <a href="#culture">8 · Culture &amp; mentoring</a>
+      <a href="#prioritisation">9 · Prioritisation &amp; ROI</a>
+      <a href="#stakeholders">10 · Stakeholders</a>
+      <a href="#risk-controls">11 · Risk &amp; controls</a>
+      <a href="#leadership-fit">12 · Leadership &amp; fit</a>
+    </div>
+  </header>
+
+  <!-- 1 -->
+  <section class="qs" id="framing">
+    <div class="sec-head"><div class="n">Section 01</div><h2>Framing the problem</h2></div>
+
+    <article class="qa" style="--c:#19f0ff">
+      <h3>Why did you prioritise this problem over other needs?</h3>
+      <p class="short">The AI was accurate, but people were switching it off. Fixing that mattered most.</p>
+      <ul>
+        <li>The model was <b>92% accurate</b>, yet <b>3 in 4 teams turned it off</b> within 90 days.</li>
+        <li>Operators get <b>10,000+ alerts a day</b>, and 90% need no action. Real problems can sit unnoticed for hours.</li>
+        <li>Trust comes from what the screen shows, so design could improve it faster than model tuning.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 1 · Why it matters</a></div>
+    </article>
+
+    <article class="qa" style="--c:#a56eff">
+      <h3>How did you align with business goals, compliance and platform strategy?</h3>
+      <p class="short">I treated compliance as part of the design from day one, not a check at the end.</p>
+      <ul>
+        <li><b>Business:</b> every decision supported the product goals: save money, handle growth, show what is happening live.</li>
+        <li><b>Compliance:</b> I built a governance dashboard and audit records with the compliance team to meet <b>ISO-42001</b>.</li>
+        <li><b>Platform:</b> the design works across vendors and connects to tools like ServiceNow, using IBM's Carbon system.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 3 · Working with teams</a></div>
+    </article>
+
+    <article class="qa" style="--c:#34d399">
+      <h3>What hypotheses did you form, and what did research reveal?</h3>
+      <p class="short">My hypothesis: operators don't reject AI. They reject AI they can't check or undo.</p>
+      <ul>
+        <li>I watched <b>28 operators across 6 accounts</b> in live outage drills. They lost most time switching between dashboards.</li>
+        <li>They felt <b>nervous before risky commands</b>, and rejected suggestions under 90% confidence unless proof was one click away.</li>
+        <li>I used <b>CAIR</b> (Confidence in AI Results) to find where design beats model tuning.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 1 · CAIR</a><a href="casestudy.html">Part 3 · Discovery</a></div>
+    </article>
+  </section>
+
+  <!-- 2 -->
+  <section class="qs" id="decisions">
+    <div class="sec-head"><div class="n">Section 02</div><h2>Design decisions</h2></div>
+
+    <article class="qa" style="--c:#ff5ca8">
+      <h3>Walk me through a pivotal decision. What did you reject?</h3>
+      <p class="short">I chose decision cards with one-click actions over a chatbot on every alert.</p>
+      <ul>
+        <li>Product wanted a chatbot. I tested both with <b>14 operators</b> in simulated outages.</li>
+        <li>Typing questions under pressure added <b>90 seconds</b>.</li>
+        <li>We agreed on decision cards, and kept chat for reviews after an incident.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 3 · Chatbot vs. decision cards</a></div>
+    </article>
+
+    <article class="qa" style="--c:#19f0ff">
+      <h3>How did you handle complex workflows and dense data?</h3>
+      <p class="short">Break it into steps, show only what needs a person, and keep proof one click away.</p>
+      <ul>
+        <li>One journey in four steps: <b>Connect, Detect, Investigate, Fix</b>.</li>
+        <li>Agents filter the noise first. The dashboard shows a summary, and each issue has its own page with the evidence.</li>
+        <li>For thousands of routers, searchable and filterable tables. For mistakes, mark false alarms, re-run, and undo.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 1 · How INI works</a></div>
+    </article>
+
+    <article class="qa" style="--c:#f5a623">
+      <h3>Where did you compromise?</h3>
+      <p class="short">I compromised on how we delivered, never on the trust controls.</p>
+      <ul>
+        <li><b>Engineering wanted raw logs.</b> I made a shared component that turns standard data into readable steps. No backend rework.</li>
+        <li><b>Onboarding:</b> sensible defaults for beginners, with every setting still reachable for experts.</li>
+        <li><b>Risk:</b> I capped how much an agent can change at once and kept undo on every action. It is slower, but it won compliance approval.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 3 · Engineering alignment</a><a href="casestudy.html">Part 2 · Trade-offs</a></div>
+    </article>
+  </section>
+
+  <!-- 3 -->
+  <section class="qs" id="leadership">
+    <div class="sec-head"><div class="n">Section 03</div><h2>Leadership</h2></div>
+
+    <article class="qa" style="--c:#a56eff">
+      <h3>How did you align stakeholders when priorities conflicted?</h3>
+      <p class="short">I replaced opinions with evidence each group could trust.</p>
+      <ul>
+        <li><b>Product:</b> the 14-operator test settled chat vs. decision cards.</li>
+        <li><b>Engineering:</b> a shared component meant no rework and faster delivery.</li>
+        <li><b>Risk and compliance:</b> I built the governance dashboard with them and got full approval.</li>
+      </ul>
+      <p>Day to day, I work as a trio with the Product Manager and Tech lead, and I use regular playbacks to keep sponsors aligned.</p>
+      <div class="src"><a href="casestudy.html">Part 3 · Leading teams</a><a href="portfolio.html#process">Portfolio · How I work</a></div>
+    </article>
+
+    <article class="qa" style="--c:#34d399">
+      <h3>How did you mentor designers and scale patterns?</h3>
+      <p class="short">I set the principles and patterns, then let the team design inside them.</p>
+      <ul>
+        <li>Four onboarding principles: show the whole path, one decision per screen, guide without blocking, confirm every success.</li>
+        <li>One reusable wizard for every data source, so each new connection is easier than the last.</li>
+        <li>Shared building blocks, the <b>4 Pillars</b> and Carbon-based decision cards, gave design and engineering one language.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 2 · Principles</a><a href="portfolio.html#leadership">Portfolio · Leadership</a></div>
+    </article>
+
+    <article class="qa" style="--c:#f5a623">
+      <h3>Tell me about pushback you received. How did you respond?</h3>
+      <p class="short">Compliance pushed back hardest. I treated it as a requirement, and it made the product better.</p>
+      <ul>
+        <li>The boards worried the AI could not be explained or held to account, and were ready to block it.</li>
+        <li>I built audit records and a governance dashboard with them. This became the <b>Explainable Decisions</b> pillar.</li>
+        <li>Result: full approval, and a model for how IBM governs AI products.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 3 · Winning over risk officers</a></div>
+    </article>
+
+    <article class="qa" style="--c:#19f0ff">
+      <h3>How do you align global, cross-functional teams around outcome-driven milestones?</h3>
+      <p class="short">I agree the outcome first, then break it into milestones each team can own.</p>
+      <ul>
+        <li><b>Outcomes, not screens:</b> I partnered with Product, Engineering, Research and the business to turn goals into clear design outcomes, tied to $50M+ ARR product lines.</li>
+        <li><b>Shared ownership:</b> a trio with the Product Manager and Tech lead, from discovery to delivery.</li>
+        <li><b>Visible progress:</b> regular playbacks and peer reviews keep sponsors and regions aligned on the same milestones.</li>
+        <li><b>Measured milestones:</b> I set a measure for each, such as retention, task completion or time to fix.</li>
+      </ul>
+      <div class="src"><a href="portfolio.html#process">Portfolio · Three-in-a-Box</a><a href="jayakrishna-kaimal-ux-design-manager-resume.html">Résumé · IBM</a></div>
+    </article>
+
+    <article class="qa" style="--c:#ff5ca8">
+      <h3>How do you handle pushback or conflict when your design direction is challenged?</h3>
+      <p class="short">I listen for the real concern, then answer it with evidence.</p>
+      <ul>
+        <li><b>Product wanted chat.</b> I ran a 14-operator test. Chat added 90 seconds, so we chose decision cards.</li>
+        <li><b>Engineering wanted raw logs.</b> I built a shared component. No backend rework.</li>
+        <li><b>Compliance wanted to block.</b> I built the governance dashboard with them, and won full approval.</li>
+        <li>In each case I treated the objection as a requirement, and the design got stronger.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 3 · Working with teams</a></div>
+    </article>
+
+    <article class="qa" style="--c:#f5a623">
+      <h3>How do you manage competing priorities, tight deadlines and many initiatives across a team?</h3>
+      <p class="short">I protect the few things that matter most, and run the team on clear systems.</p>
+      <ul>
+        <li><b>Prioritise with the business:</b> agree the top outcomes each quarter with Product, and say no or later to the rest.</li>
+        <li><b>OKRs and clear ownership:</b> each designer knows what they own and how it is measured.</li>
+        <li><b>DesignOps:</b> standard tools (Figma, FigJam, Maze), reusable libraries and governance let a team of 15 work at the pace of 25.</li>
+        <li><b>Reuse and AI workflows:</b> shared patterns and generative tools cut prototype cycles by 40%.</li>
+      </ul>
+      <div class="src"><a href="jayakrishna-kaimal-ux-design-manager-resume.html">Résumé · IBM</a><span>My approach</span></div>
+    </article>
+
+    <article class="qa" style="--c:#34d399">
+      <h3>How do you coach and grow mid-level and senior designers while keeping quality standards clear?</h3>
+      <p class="short">Clear standards, honest feedback, and growth plans each person can act on.</p>
+      <ul>
+        <li><b>Clear bar:</b> design reviews protect quality and consistency, and career ladders show what good looks like at each level.</li>
+        <li><b>Growth plans:</b> structured, twice-yearly plans with feedback and skill roadmaps.</li>
+        <li><b>Results:</b> I grew <b>3 senior designers</b> to Principal or Lead, and attrition dropped by <b>30%</b>.</li>
+        <li><b>Mid-level:</b> give real ownership of a pattern or feature, with review at fixed points. <b>Senior:</b> give strategy and mentoring work.</li>
+      </ul>
+      <div class="src"><a href="jayakrishna-kaimal-ux-design-manager-resume.html">Résumé · IBM</a><a href="portfolio.html#leadership">Portfolio · Leadership</a></div>
+    </article>
+  </section>
+
+  <!-- 4 -->
+  <section class="qs" id="impact">
+    <div class="sec-head"><div class="n">Section 04</div><h2>Impact</h2></div>
+
+    <article class="qa" style="--c:#19f0ff">
+      <h3>What KPIs did you define, and what was the impact?</h3>
+      <p class="short">I measured trust and retention, because they show whether people really use the product.</p>
+      <div class="cols">
+        <div class="cell" style="--c:#19f0ff"><span class="k">Adoption</span><span class="v">4.2x</span><span class="d">With the CAIR approach</span></div>
+        <div class="cell" style="--c:#34d399"><span class="k">Retention</span><span class="v">86%</span><span class="d">Across enterprise customers</span></div>
+        <div class="cell" style="--c:#a56eff"><span class="k">Trust-driven</span><span class="v">68%</span><span class="d">Of adoption</span></div>
+      </div>
+      <p><b>Invisible UI is a concept, not a shipped product.</b> Its numbers are targets: <b>72%</b> faster fixes, <b>88%</b> less alert noise, <b>95%</b> operator trust.</p>
+      <div class="src"><a href="casestudy.html">Part 1 · Results</a><a href="casestudy.html">Part 3 · Business impact</a></div>
+    </article>
+
+    <article class="qa" style="--c:#ff5ca8">
+      <h3>With another quarter, what would you change?</h3>
+      <p class="short">I would turn the concept into measured results.</p>
+      <ul>
+        <li>Run <b>live pilots</b> for Invisible UI, so the targets become real measurements.</li>
+        <li>Track <b>CAIR and drop-off at each step</b>, including time to first analysis in onboarding.</li>
+        <li>Move the wizard, decision card and decision record into the <b>shared design system</b> for other IBM products.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 3 · Business impact</a></div>
+    </article>
+
+  </section>
+
+  <!-- 5 -->
+  <section class="qs" id="whiteboard">
+    <div class="sec-head"><div class="n">Section 05</div><h2>Whiteboard challenges</h2></div>
+
+    <article class="qa" style="--c:#19f0ff">
+      <h3>"Design a system for a family to manage a shared inheritance fund." Or: "Design a dashboard for a fleet of delivery drones."</h3>
+      <p class="short">I ask questions before I draw anything.</p>
+      <ul>
+        <li><b>Who and what:</b> who uses it, what decisions do they make, and what is the worst thing that could go wrong?</li>
+        <li><b>One job:</b> I say the goal back in one sentence and agree it before sketching.</li>
+        <li><b>Family fund:</b> each role (heirs, trustee, advisor) gets its own view. Clear permissions, joint approval for big moves, and a plain-language record of every decision.</li>
+        <li><b>Drone fleet:</b> I would use my Invisible UI approach. Quiet by default, one map, and a decision card only when a person is needed, with adjustable autonomy and a recall button.</li>
+      </ul>
+      <div class="src"><span>My approach</span><a href="casestudy.html">Part 3 · Invisible UI</a></div>
+    </article>
+
+    <article class="qa" style="--c:#a56eff">
+      <h3>"A slow, high-risk legacy tool is used by 10,000 compliance officers. How do you redesign it without disrupting daily work?"</h3>
+      <p class="short">I don't replace it in one go. I change it piece by piece while people keep working.</p>
+      <ul>
+        <li><b>Learn first:</b> watch real officers work to find the most-used tasks and where time is lost, as I did with 28 operators.</li>
+        <li><b>Ship in slices:</b> pilot with a small group, run old and new side by side, and move teams over only when the new path is faster.</li>
+        <li><b>Keep it familiar:</b> match how people already think and keep the outputs the same, so training stays small and audits are not affected.</li>
+        <li><b>Make it safe:</b> undo, clear confirmations and an audit record on every action. Track time per task and error rate.</li>
+      </ul>
+      <div class="src"><span>My approach</span><a href="casestudy.html">Part 1 · Match how operators think</a></div>
+    </article>
+
+    <article class="qa" style="--c:#ff5ca8">
+      <h3>"Add an AI advisory widget to a mobile app whose space is already full. How do you design the entry points and handle the trade-offs?"</h3>
+      <p class="short">I don't add another tile. I show up at the moment it helps.</p>
+      <ul>
+        <li><b>Find the moments:</b> look for where users already pause or decide, and place a light entry point there.</li>
+        <li><b>Make room with data:</b> use usage data to merge or demote low-use items, instead of squeezing everything in.</li>
+        <li><b>Start small:</b> a short card with one clear action, not a full chat. In my operator tests, typing under pressure added 90 seconds, and decision cards were faster.</li>
+        <li><b>Build trust:</b> show why the user is seeing it, include a clear disclosure, and make it easy to dismiss or undo.</li>
+      </ul>
+      <div class="src"><span>My approach</span><a href="casestudy.html">Part 3 · Chatbot vs. decision cards</a></div>
+    </article>
+  </section>
+
+  <!-- 6 -->
+  <section class="qs" id="execution">
+    <div class="sec-head"><div class="n">Section 06</div><h2>Execution &amp; ROI</h2></div>
+
+    <article class="qa" style="--c:#34d399">
+      <h3>When your user research contradicted what the business wanted, how did you pivot?</h3>
+      <p class="short">I let evidence decide, and made it easy for stakeholders to see it.</p>
+      <ul>
+        <li>Product wanted a chatbot on every alert. I ran side-by-side tests with <b>14 operators</b>, and chat added <b>90 seconds</b>.</li>
+        <li>We moved to decision cards with one-click actions, and kept chat for reviews after an incident.</li>
+        <li>Earlier, the model was <b>92% accurate</b> but <b>3 in 4 teams turned it off</b>. I shifted the goal from accuracy to trust.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 3 · Product alignment</a><a href="casestudy.html">Part 1 · Why it matters</a></div>
+    </article>
+
+    <article class="qa" style="--c:#f5a623">
+      <h3>How do you define, track and prove the ROI of UX to executives in Finance, Risk and Operations?</h3>
+      <p class="short">I agree the measure up front, in terms each executive already cares about.</p>
+      <ul>
+        <li><b>Finance:</b> time and cost saved. <b>Risk:</b> audit trail and fewer unsafe actions. <b>Operations:</b> speed and fewer escalations.</li>
+        <li>Real results: <b>86% retention</b> and <b>4.2x adoption</b> for Network Intelligence.</li>
+        <li>Concept targets, not measured results: fixes from 4.5 hrs to 38 mins, about <b>3.9 hrs saved per incident</b>.</li>
+        <li>I set a baseline before launch and report the same numbers after.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 1 · Results</a><a href="casestudy.html">Part 3 · Business impact</a></div>
+    </article>
+
+    <article class="qa" style="--c:#19f0ff">
+      <h3>Tell me about scaling a design system across legacy platforms and global teams. What were the friction points?</h3>
+      <p class="short">I make the shared pattern the easiest path, and don't ask teams to rebuild.</p>
+      <ul>
+        <li><b>Friction I met:</b> engineering wanted raw logs to save time, and each data provider needed different details.</li>
+        <li><b>What worked:</b> a shared component that sits on top of standard data, so there was no backend rework, and one wizard layout for every provider.</li>
+        <li><b>Track record:</b> I have written UI style guides and component libraries at Prevalent AI and Identitymine, and held UI sign-off at Orion.</li>
+        <li><b>Staying aligned:</b> my sign-off before dev and design QA after handoff keep the live product true to the design.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 3 · Engineering alignment</a><a href="portfolio.html#experience">Portfolio · Experience</a></div>
+    </article>
+
+    <article class="qa" style="--c:#ff5ca8">
+      <h3>Describe a project where you pivoted your design direction because of user research or technical constraints.</h3>
+      <p class="short">On Network Intelligence I pivoted twice: once from research, once from a technical limit.</p>
+      <ul>
+        <li><b>Research pivot:</b> the model was <b>92% accurate</b>, but <b>3 in 4 teams turned it off</b>. I moved the focus from accuracy to trust, and redesigned around showing the plan, the proof and an undo button.</li>
+        <li><b>Research pivot:</b> a test with <b>14 operators</b> showed chat added <b>90 seconds</b> under pressure. We moved from a chatbot on every alert to decision cards with one-click actions.</li>
+        <li><b>Technical pivot:</b> engineering wanted to show raw logs. Instead of fighting that, I designed a shared component that turns standard data into readable steps. No backend rework.</li>
+        <li><b>Result:</b> <b>86% feature retention</b> and <b>4.2x</b> higher adoption.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 1 · Why it matters</a><a href="casestudy.html">Part 3 · Product and engineering alignment</a></div>
+    </article>
+
+    <article class="qa" style="--c:#34d399">
+      <h3>How do you prototype complex workflows when you face strict technical or platform constraints?</h3>
+      <p class="short">I build working prototypes inside the constraints, so we test what is really possible.</p>
+      <ul>
+        <li><b>Start from the real data shape:</b> I design on the standard data engineering already sends, so the prototype matches what can be built.</li>
+        <li><b>Use the real system:</b> Carbon components, so the prototype looks and behaves like the product.</li>
+        <li><b>Make it work, not just look right:</b> I moved from Figma to live code. We built a <b>Slack incident simulator</b>, a <b>3D network map</b> and a live demo that fakes network problems.</li>
+        <li><b>Test the risky parts safely:</b> practice areas copy real failures, so undo and rollback can be tried with no risk to live systems.</li>
+        <li><b>Show real behaviour:</b> results appear as they load, so operators never wait for the AI to finish.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 3 · Prototyping</a><a href="headless.html">Live prototype</a><a href="slack-sim.html">Slack simulator</a></div>
+    </article>
+  </section>
+
+  <!-- 7 -->
+  <section class="qs" id="regulated">
+    <div class="sec-head"><div class="n">Section 07</div><h2>Regulated environments</h2></div>
+
+    <article class="qa" style="--c:#a56eff">
+      <h3>How do you balance a seamless experience with mandatory, high-friction security steps?</h3>
+      <p class="short">I put friction where the risk is, and explain why it is there.</p>
+      <ul>
+        <li><b>Match friction to risk:</b> low-risk actions need few steps, and high-risk ones need clear confirmation. This is the same idea as my autonomy levels: advice only, supervised, fully automatic.</li>
+        <li><b>Explain each step:</b> say why it is needed, what happens next, and confirm when it succeeds.</li>
+        <li><b>Keep it predictable:</b> the same place and the same pattern every time, with undo where possible.</li>
+      </ul>
+      <p>My regulated work has been AI governance (ISO-42001, audit records) rather than login or multi-factor steps, but the principle carries over.</p>
+      <div class="src"><span>My approach</span><a href="casestudy.html">Part 3 · Pillar 1</a></div>
+    </article>
+
+    <article class="qa" style="--c:#ff5ca8">
+      <h3>Describe a time legal or risk rejected a design choice that mattered for UX. How did you find an alternative?</h3>
+      <p class="short">I treat the objection as a requirement, then find a way to meet it.</p>
+      <ul>
+        <li>Security and compliance boards were ready to block our AI features, because the AI could not be explained or held to account.</li>
+        <li>I did not argue. I built a <b>governance dashboard</b> and unchangeable <b>audit records</b> with the compliance team, to meet <b>ISO-42001</b>.</li>
+        <li>This became the Explainable Decisions pillar. We kept the experience, got full approval, and set a model for how IBM governs AI products.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 3 · Winning over risk officers</a></div>
+    </article>
+
+    <article class="qa" style="--c:#19f0ff">
+      <h3>How do you design interfaces that show dense financial data without overwhelming users?</h3>
+      <p class="short">Summary first, detail on demand, and make the next action obvious.</p>
+      <ul>
+        <li><b>Summary first:</b> a headline view with priority counts, then a page for each item with the evidence. I used this for Network Intelligence, and it applies equally to money data.</li>
+        <li><b>Familiar views:</b> filters, search and one page per issue, matched to how people already think about the data.</li>
+        <li><b>Financial and audit work:</b> I designed Paysafe's payments dashboard, KPMG's audit platform (Clara, eAudit, D&amp;A) and Scana's budget billing app.</li>
+        <li><b>Make numbers readable:</b> chart the trend, show status with clear labels, and explain any figure that drives a decision.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 1 · How INI works</a><a href="gallery.html">Gallery · Paysafe, KPMG, Scana</a></div>
+    </article>
+
+    <article class="qa" style="--c:#34d399">
+      <h3>How do you balance UX and design speed with strict compliance, security and data-privacy rules?</h3>
+      <p class="short">I bring compliance in early and build the controls into the design, so they don't slow us down later.</p>
+      <ul>
+        <li><b>Early, not last:</b> I worked with the compliance team to design the governance dashboard and audit records for <b>ISO-42001</b>, before launch review.</li>
+        <li><b>Controls in the product:</b> decision records, role-based access, limits on how much an agent can change, and undo.</li>
+        <li><b>Speed through reuse:</b> a shared design system across 4 product lines cut hand-off time by 35% and prototype cycles by 40%.</li>
+        <li><b>Data privacy:</b> I design to the least data needed on each screen, with access by role. This is my approach, not a case study result.</li>
+      </ul>
+      <div class="src"><span>My approach</span><a href="casestudy.html">Part 3 · Pillars 1 and 4</a><a href="jayakrishna-kaimal-ux-design-manager-resume.html">Résumé</a></div>
+    </article>
+
+    <article class="qa" style="--c:#a56eff">
+      <h3>How do you embed accessibility and corporate design systems into daily design work?</h3>
+      <p class="short">I make them part of the normal process, as quality gates, not extra steps at the end.</p>
+      <ul>
+        <li><b>Quality gates:</b> design reviews check <b>WCAG 2.1 AA</b> before anything ships. This cut post-release accessibility defects by <b>50%</b>.</li>
+        <li><b>Design system as default:</b> shared components, tokens and patterns across 4 product lines reduced inconsistency issues by <b>60%</b>.</li>
+        <li><b>Daily habits:</b> a team library in Figma, and my sign-off before dev, with design QA after hand-off.</li>
+        <li><b>Corporate system:</b> I build on IBM's Carbon, so accessible, tested components come built in.</li>
+      </ul>
+      <div class="src"><a href="jayakrishna-kaimal-ux-design-manager-resume.html">Résumé · IBM</a><a href="portfolio.html#process">Portfolio · How I work</a></div>
+    </article>
+  </section>
+
+  <!-- 8 -->
+  <section class="qs" id="culture">
+    <div class="sec-head"><div class="n">Section 08</div><h2>Culture &amp; mentoring</h2></div>
+
+    <article class="qa" style="--c:#34d399">
+      <h3>How do you build a user-centred culture in an engineering-led or business-led organisation?</h3>
+      <p class="short">I bring users into the room and use working prototypes instead of slides.</p>
+      <ul>
+        <li><b>See it first-hand:</b> I observed <b>28 operators across 6 accounts</b>, so teams saw the pain themselves.</li>
+        <li><b>Prototypes over decks:</b> a Slack incident simulator and a 3D network map that people could use.</li>
+        <li><b>Shared ownership:</b> I work as a trio with Product and Tech, and regular playbacks keep sponsors aligned.</li>
+      </ul>
+      <div class="src"><a href="casestudy.html">Part 3 · Prototyping</a><a href="portfolio.html#process">Portfolio · How I work</a></div>
+    </article>
+
+    <article class="qa" style="--c:#f5a623">
+      <h3>How would you manage a high-performing but burnt-out team under tight regulatory deadlines?</h3>
+      <p class="short">I protect the team by cutting scope, not by asking for more hours.</p>
+      <ul>
+        <li>Agree with Product and compliance what must ship first, and move the rest later.</li>
+        <li>Reuse proven patterns, such as the wizard and the decision card, so effort goes to the hard problems.</li>
+        <li>Keep reviews short and at fixed points. Give honest, structured feedback and recognition.</li>
+        <li>Check workload in 1:1s, and make real time to recover after the deadline.</li>
+      </ul>
+      <div class="src"><span>My approach</span></div>
+    </article>
+
+    <article class="qa" style="--c:#ff5ca8">
+      <h3>How do you mentor senior designers choosing between management and staying an individual contributor?</h3>
+      <p class="short">I ask what they want first, then let them try it before they commit.</p>
+      <ul>
+        <li>Both paths are valid. I ask what gives them energy: people and strategy, or craft.</li>
+        <li><b>A taste of management:</b> lead a design review, mentor a junior designer, or run a playback.</li>
+        <li><b>For the IC path:</b> ownership of a hard problem or a shared system.</li>
+        <li>I link goals to growth, and give structured, honest feedback along the way.</li>
+      </ul>
+      <div class="src"><span>My approach</span><a href="portfolio.html#leadership">Portfolio · Leadership</a></div>
+    </article>
+
+    <div class="note"><b>About these answers.</b> Facts and figures come from the case studies and portfolio. The Invisible UI numbers are targets. Team and accessibility figures come from my résumé. Answers marked "My approach" describe how I would work. They are not past results, so swap in a real story where you have one, especially for the burnt-out team question.</div>
+  </section>
+
+  <!-- 9 -->
+  <section class="qs" id="prioritisation">
+    <div class="sec-head"><div class="n">Section 09</div><h2>Macro-prioritisation &amp; ROI</h2></div>
+
+    <article class="qa" style="--c:#19f0ff">
+      <h3>We have massive technical debt but business lines are demanding features that drive immediate revenue. How do you decide the exact split of engineering capacity?</h3>
+      <p class="short">I tie each slice of capacity to an outcome, and protect a fixed share for foundation work.</p>
+      <p>I would not split capacity by whoever asks loudest. I tie every slice to an outcome agreed each quarter with Product, and I protect a fixed share for foundation work. On INI, the model was <b>92% accurate</b>, yet <b>3 in 4 teams</b> turned it off, so I put trust work ahead of more model work. The same logic applies to technical debt: a shared design system across <b>4 product lines</b> cut hand-off time by <b>35%</b> and prototype cycles by <b>40%</b>, which is the kind of return that justifies platform capacity. I would size the fixed share from how much time teams lose to rework, and review it every quarter. <b>[Add: the exact ratio from your delivery data, confirmed with engineering leads.]</b></p>
+      <div class="src"><a href="casestudy.html">Part 3 · Business impact</a><a href="jayakrishna-kaimal-ux-design-manager-resume.html">Résumé · IBM</a><span>My approach</span></div>
+    </article>
+
+    <article class="qa" style="--c:#a56eff">
+      <h3>Walk me through a time you looked at a multi-million dollar product roadmap and chose to kill or radically pivot a feature. What data backed that decision?</h3>
+      <p class="short">Product wanted a chatbot on every alert. A 14-operator test showed it slowed people down, so we pivoted.</p>
+      <p>On INI, Product wanted a chatbot on every alert. Before committing to that build, I tested the chatbot against decision cards with <b>14 operators</b> in simulated outages. Typing questions under pressure added <b>90 seconds</b>, so the data pointed away from chat. We moved the main experience to decision cards with one-click actions, and kept chat for post-incident reviews. <b>[Add: the budget at stake and the cost avoided, so executives see the decision in money.]</b></p>
+      <div class="src"><a href="casestudy.html">Part 3 · Chatbot vs. decision cards</a><span>Draft · add budget figure</span></div>
+    </article>
+
+    <article class="qa" style="--c:#34d399">
+      <h3>How do you define and track the concrete ROI of an internal or enterprise platform product that doesn't directly generate revenue?</h3>
+      <p class="short">I set the baseline before launch, convert each gain into a cost Finance understands, then report the same numbers after.</p>
+      <p>I set the baseline before launch, then report the same measures afterwards, so the case is proven rather than claimed. I group the value into three areas. For efficiency, hand-off time fell by <b>35%</b> and prototype cycles by <b>40%</b> across four product lines. For quality, post-release accessibility defects fell by <b>50%</b> and inconsistency issues by <b>60%</b>. For adoption, I track how many teams use the shared components each quarter. I would then translate the time and rework saved into engineering hours with Finance, so the return is expressed in money that executives recognise.</p>
+      <div class="src"><a href="jayakrishna-kaimal-ux-design-manager-resume.html">Résumé · IBM</a><a href="casestudy.html">Part 3 · Business impact</a><span>My approach</span></div>
+    </article>
+  </section>
+
+  <!-- 10 -->
+  <section class="qs" id="stakeholders">
+    <div class="sec-head"><div class="n">Section 10</div><h2>Stakeholder management &amp; conflict</h2></div>
+
+    <article class="qa" style="--c:#ff5ca8">
+      <h3>Tell me about a time you faced severe pushback from a senior business leader or managing director regarding your product roadmap. How did you navigate it?</h3>
+      <p class="short">I stopped debating opinions and ran a test the leader could see for themselves.</p>
+      <p>I did not argue with the leader's idea. Product wanted a chatbot on every alert, so I proposed a test they could see for themselves. I ran both options with <b>14 operators</b>, and chat added <b>90 seconds</b> under pressure, so the evidence made the case. We agreed on decision cards and kept chat for post-incident reviews, which gave the leader a clear role for the feature they had championed.</p>
+      <div class="src"><a href="casestudy.html">Part 3 · Chatbot vs. decision cards</a></div>
+    </article>
+
+    <article class="qa" style="--c:#f5a623">
+      <h3>How do you manage conflicting priorities when your product serves multiple distinct lines of business (e.g., Corporate &amp; Investment Bank vs. Commercial Banking)?</h3>
+      <p class="short">I agree one platform outcome first, then let each line win on its own features, not on the shared core.</p>
+      <p>I start by agreeing one set of platform outcomes before any line's request is discussed. Each line then builds its own features on a shared core, so a fix in the core benefits every line. I score each request by outcome and platform impact, and review the scores with both line heads in the same meeting, so trade-offs are visible to everyone. The business leaders sign off on what gets deferred, with the data in front of them, so no line feels overruled by design.</p>
+      <div class="src"><a href="portfolio.html#process">Portfolio · Three-in-a-Box</a><a href="jayakrishna-kaimal-ux-design-manager-resume.html">Résumé · IBM</a><span>My approach</span></div>
+    </article>
+
+    <article class="qa" style="--c:#19f0ff">
+      <h3>Describe a situation where engineering and UX design were at complete loggerheads over a critical release. How did you step in to break the deadlock?</h3>
+      <p class="short">I stopped defending either side and designed a shared component that met both needs.</p>
+      <p>Engineering wanted to show raw logs to save time, and design wanted readable steps. Instead of picking a side, I looked for a solution that met both needs. I built one shared component that turns standard data into readable steps, so engineering kept its speed and users got clarity, with no backend rework. I make these calls from the shared data and the user's need, not from whoever argues hardest.</p>
+      <div class="src"><a href="casestudy.html">Part 3 · Engineering alignment</a></div>
+    </article>
+  </section>
+
+  <!-- 11 -->
+  <section class="qs" id="risk-controls">
+    <div class="sec-head"><div class="n">Section 11</div><h2>Risk, modernisation &amp; controls</h2></div>
+
+    <article class="qa" style="--c:#a56eff">
+      <h3>How do you embed risk, audit, and regulatory controls into early-stage product discovery without completely destroying your team's velocity?</h3>
+      <p class="short">I bring risk into discovery as a design input, and reuse controls so each screen does not need a fresh review.</p>
+      <p>I bring risk and compliance into discovery as design inputs, not as a review at the end. On the <b>ISO-42001</b> governance work, I built the dashboard and audit records with the compliance team before the launch review. I then made the controls part of the product itself, with decision records, role-based access, limits on how much an agent can change, and undo. Approved controls go into shared patterns, so teams build on them rather than seeking fresh approval for each screen, and short risk check-ins at set stages protect the pace.</p>
+      <div class="src"><a href="casestudy.html">Part 3 · Winning over risk officers</a><a href="casestudy.html">Part 3 · Pillars 1 and 4</a></div>
+    </article>
+
+    <article class="qa" style="--c:#ff5ca8">
+      <h3>Tell me about a complex migration you led (e.g., legacy to cloud or vendor to in-house). What went wrong, and how did you manage the operational risk?</h3>
+      <p class="short">Draft: the portfolio has no legacy migration project. Replace this with a real one before the interview.</p>
+      <p>The closest example I can give is INI, where I kept operators' existing outputs the same so audits and training were not disrupted. If I led a migration, I would pilot with a small group, run old and new side by side, and move teams over only when the new path is faster. The main operational risk is trust during the switch, so I would track time per task and error rate, and keep undo on every action. <b>[Add: a real migration you led, and what went wrong.]</b></p>
+      <div class="src"><span>Draft · needs a real migration</span><a href="casestudy.html">Part 1 · Match how operators think</a></div>
+    </article>
+
+    <article class="qa" style="--c:#f5a623">
+      <h3>Have you ever had to delay a highly anticipated product launch due to a last-minute compliance or data-privacy blocker? How did you manage executive communication?</h3>
+      <p class="short">Compliance nearly blocked our AI features. I treated their concern as a requirement, and it made the product better.</p>
+      <p>Compliance boards were ready to block our AI features because the system could not be explained or held to account. Rather than push back, I built audit records and a governance dashboard with them, which became the <b>Explainable Decisions</b> pillar. That gave us <b>full approval</b>. <b>[Add: whether launch was delayed, by how long, and the short message you sent executives: the blocker, the fix, and the new date.]</b></p>
+      <div class="src"><a href="casestudy.html">Part 3 · Winning over risk officers</a><span>Draft · add delay details</span></div>
+    </article>
+  </section>
+
+  <!-- 12 -->
+  <section class="qs" id="leadership-fit">
+    <div class="sec-head"><div class="n">Section 12</div><h2>Leadership &amp; culture fit</h2></div>
+
+    <article class="qa" style="--c:#34d399">
+      <h3>Why do you want to leave your current company right now, and why choose JPMC's scale over a nimbler tech firm?</h3>
+      <p class="short">Draft: this is personal. Use your own reason, and keep it positive about IBM.</p>
+      <p>What I am looking for next is design work where decisions carry more risk and reach, and where controls are core to the product. My record fits that: I have led <b>ISO-42001</b> AI governance at IBM, and designed regulated financial platforms for KPMG and Paysafe. JPMC's scale matters because one design approach can reach many lines of business, so trust and controls can improve across the whole bank. <b>[Add: your personal reason for leaving, in one or two sentences.]</b></p>
+      <div class="src"><span>Draft · add your reason</span><a href="gallery.html">Gallery · Paysafe, KPMG</a></div>
+    </article>
+
+    <article class="qa" style="--c:#a56eff">
+      <h3>How do you foster a product-led culture in an organization that historically operates with a project-delivery mindset?</h3>
+      <p class="short">I make outcomes and working prototypes the default, so teams talk about users, not deliverables.</p>
+      <p>I make outcomes and working prototypes the default, so teams talk about users rather than deliverables. I turned goals into design outcomes for product lines tied to <b>$50M+ ARR</b>. I work as a trio with Product and Tech from discovery to delivery, so ownership is shared. Working prototypes, such as a Slack incident simulator and a 3D network map, let people see the product before they commit, and each milestone has a metric, such as retention, task completion or time to fix.</p>
+      <div class="src"><a href="portfolio.html#process">Portfolio · Three-in-a-Box</a><a href="casestudy.html">Part 3 · Prototyping</a></div>
+    </article>
+
+    <article class="qa" style="--c:#ff5ca8">
+      <h3>Tell me about a major product failure you owned. What was the post-mortem, and how did you rebuild trust with leadership?</h3>
+      <p class="short">The first version was judged on accuracy, not trust. Confirm you owned this framing before using it.</p>
+      <p>The model was <b>92% accurate</b>, but <b>3 in 4 teams</b> turned the feature off within 90 days. In the post-mortem, the real problem was adoption, not accuracy, so we used CAIR to find where design changes would beat model tuning. To rebuild trust, I made the plan, the proof and an undo button visible to users, and reported progress against the same measures each time. The result was <b>86% feature retention</b> and <b>4.2x</b> higher adoption. <b>[Confirm: this is how you want to own the failure.]</b></p>
+      <div class="src"><a href="casestudy.html">Part 1 · Why it matters</a><a href="casestudy.html">Part 1 · Results</a><span>Draft · confirm ownership</span></div>
+    </article>
+
+    <div class="note"><b>Interview draft.</b> Answers are grounded in the portfolio and case studies where a source is listed. Items marked "My approach" describe how I would work. Items marked "Draft" need your own story, such as the migration, the delay, your reason for leaving, and the budget figure, before you use them with JPMC.</div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="portfolio.html">← Back to Portfolio</a><a href="casestudy.html">Case Study</a><a href="gallery.html">Gallery</a><a href="#top" onclick="window.scrollTo({top:0})">Back to top ↑</a></div>
+    <div>© Jayakrishna Kaimal · UX Design Manager</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function prog(){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.setProperty('--p',h>0?Math.min(1,window.scrollY/h):0);}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+})();
+</script>
+</body>
+</html>
