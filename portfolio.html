@@ -1284,6 +1284,24 @@
   .vt-now{font-style:normal;flex:none;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:5px 12px;border-radius:999px;background:linear-gradient(120deg,var(--a1),var(--a3))}
   .vt-now{position:absolute;left:50%;top:50%;transform:translate(-50%,22px)}
   @media(max-width:560px){.vt{flex-basis:170px}#experience .vtl .lt{width:96px}.vt-txt b{font-size:17px}}
+  /* Mobile: switch the experience timeline to a vertical layout so nothing needs horizontal scrolling */
+  @media(max-width:700px){
+    .vtl{flex-direction:column;overflow:visible;margin-top:28px;padding:0 0 0 4px;scroll-snap-type:none}
+    .vt,.vt:nth-child(even){flex:none;height:auto;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+      text-align:left;gap:8px;padding:0 0 30px 38px}
+    .vt:last-child{padding-bottom:0}
+    .vt::before{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto;
+      background:linear-gradient(180deg,var(--a3),var(--a1) 50%,var(--a2))}
+    .vt:first-child::before{left:8px;top:18px}
+    .vt:last-child::before{right:auto;bottom:auto;height:18px}
+    .vt::after,.vt:nth-child(even)::after{display:none}
+    .vt-node{left:9px;top:18px}
+    #experience .vtl .lt,#experience .vtl .lt.lt-im,#experience .vtl .lt.lt-q{width:104px;height:40px;background-position:left center}
+    .vt:hover .lt{transform:none}
+    .vt-txt b{font-size:17px}
+    .vt-txt span{white-space:normal}
+  }
+
   .thumb.t4{background:radial-gradient(circle at 70% 20%,rgba(52,211,153,.25),transparent 55%),linear-gradient(135deg,#01110a,#0b4a34 65%,#12a06e)}
   /* ---------- Domains worked grid ---------- */
   .ec-head .dom-n{
