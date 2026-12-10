@@ -231,6 +231,9 @@
   #ibm-carousel[data-active="4"] .ibm-ambient-glow{
     background:radial-gradient(ellipse at center,rgba(168,85,247,.65),rgba(99,102,241,.45) 55%,transparent 80%);
   }
+  #ibm-carousel[data-active="5"] .ibm-ambient-glow{
+    background:radial-gradient(ellipse at center,rgba(96,165,250,.65),rgba(236,72,153,.4) 55%,transparent 80%);
+  }
   #prevalent-carousel[data-active="0"] .ibm-ambient-glow{
     background:radial-gradient(ellipse at center,rgba(16,185,129,.7),rgba(6,182,212,.45) 55%,transparent 80%);
   }
@@ -682,6 +685,11 @@
   .proj-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
   .proj-logo{height:28px;width:auto;max-width:130px;object-fit:contain;display:block;filter:brightness(1.1);opacity:.95}
   .proj-logo.wide{height:22px;max-width:140px}
+  .bob-badge{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:2px 10px 2px 4px;border-radius:999px;vertical-align:middle;
+    font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.06em;color:#fff;white-space:nowrap;
+    background:linear-gradient(rgba(10,14,32,.9),rgba(10,14,32,.9)) padding-box,linear-gradient(120deg,#4589ff,#8b5cf6,#00e5ff) border-box;
+    border:1px solid transparent;box-shadow:0 0 14px rgba(69,137,255,.35)}
+  .bob-badge img{width:22px;height:22px;object-fit:contain;display:block}
   .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
   .proj-head .tags{margin-bottom:0}
   .tags span{
@@ -2105,10 +2113,11 @@
             <button type="button" class="ibm-tab-btn" data-index="2" role="tab" aria-selected="false"><span class="tab-suit">♣</span> Q · Latency &amp; SLA</button>
             <button type="button" class="ibm-tab-btn" data-index="3" role="tab" aria-selected="false"><span class="tab-suit">♥</span> J · Conversational AI</button>
             <button type="button" class="ibm-tab-btn" data-index="4" role="tab" aria-selected="false"><span class="tab-suit">♠</span> 10 · Dashboard Concept</button>
+            <button type="button" class="ibm-tab-btn" data-index="5" role="tab" aria-selected="false"><span class="tab-suit">♦</span> 9 · IBM Bob Mascots</button>
           </div>
 
           <!-- 3D Rummy Card Deck Stage -->
-          <div class="rummy-stage" id="rummy-stage" data-deck-size="5">
+          <div class="rummy-stage" id="rummy-stage">
             <!-- Card 0: Ace of Spades · Live Canvas -->
             <div class="rummy-card" data-card="0" data-pos="0">
               <div class="card-corner tl"><span class="c-rank">A</span><span class="c-suit">♠</span></div>
@@ -2243,6 +2252,33 @@
                 <span class="ibm-slide-pill">Dashboard</span>
               </div>
             </div>
+
+            <!-- Card 5: 9 of Diamonds · IBM Bob Mascots -->
+            <div class="rummy-card" data-card="5" data-pos="5">
+              <div class="card-corner tl"><span class="c-rank">9</span><span class="c-suit">♦</span></div>
+              <div class="card-corner br"><span class="c-rank">9</span><span class="c-suit">♦</span></div>
+              <div class="ibm-win-bar">
+                <span class="ibm-win-dots"><i></i><i></i><i></i></span>
+                <span class="ibm-win-url">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+                  ibm.com/bob/mascots
+                </span>
+                <div class="ibm-win-actions">
+                  <span class="ibm-win-badge pink"><i class="b-dot"></i>Characters</span>
+                </div>
+              </div>
+              <div class="ibm-slide-media">
+                <img src="slides/web/ibm_bob_mascots.jpg" decoding="async" alt="IBM Bob mascot character illustrations in costumes from different countries" loading="lazy" />
+                <span class="ibm-slide-zoom-hint"><svg viewBox="0 0 24 24" width="12" height="12"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6m-3-3h6"/></svg> Inspect Card</span>
+              </div>
+              <div class="ibm-slide-overlay-bar">
+                <div class="ibm-slide-caption-wrap">
+                  <span class="ibm-slide-caption-title">IBM Bob · Mascot Characters</span>
+                  <span class="ibm-slide-caption-meta">Location-based Mascots for Bob Hackathons · 10 Regional Costumes</span>
+                </div>
+                <span class="ibm-slide-pill">Illustration</span>
+              </div>
+            </div>
           </div>
 
           <!-- Bottom Rummy Deck Controls -->
@@ -2252,7 +2288,7 @@
               <span>Shuffle Hand</span>
             </button>
             <div class="rummy-deck-info">
-              <span>Card <b id="rummy-current-card">1</b> of 5</span>
+              <span>Card <b id="rummy-current-card">1</b> of 6</span>
             </div>
             <div class="rummy-nav-arrows">
               <button type="button" class="rummy-arrow-btn prev" aria-label="Previous Card">
@@ -2277,6 +2313,7 @@
             <li><b>Agentic AI &amp; Prototyping:</b> Pioneering AI-assisted workflows and interactive prototyping to build intelligent, adaptive enterprise experiences.</li>
             <li><b>Design Governance:</b> Leading design reviews to ensure craft quality, consistency, and alignment with product and business objectives.</li>
             <li><b>Working now:</b> IBM Network Intelligence.</li>
+            <li><b>Also created:</b> Worked on IBM Bob and was the sole designer of the famous IBM Bob logo, which was widely appreciated by everyone. Also created the location-based IBM Bob mascot characters for Bob hackathons, which people found funny and cute. <span class="bob-badge"><img src="logos/ibm_bob.png" alt="IBM Bob logo" width="22" height="22" />IBM Bob</span></li>
             <li><b>Also worked on:</b> IBM watsonx Code Assistant and IBM SaaS Console.</li>
           </ul>
           <div class="results">
